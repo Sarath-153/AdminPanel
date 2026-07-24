@@ -778,6 +778,7 @@ export default function AddQuiz() {
       subjectName: quiz.subjectName,
       chapterName: quiz.chapterName,
       standard: quiz.standard,
+      mode: quiz.mode,
     });
     setEditingQuizId(quizId);
     setSelectedQuizId(null);
@@ -1045,6 +1046,7 @@ export default function AddQuiz() {
       questionTitle: question.questionTitle,
       options: [...question.options],
       correctAnswerIndex: question.correctAnswerIndex,
+      mode: question.mode,
     });
     setEditingQuestionId(questionId);
   };
