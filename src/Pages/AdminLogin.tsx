@@ -1,5 +1,5 @@
 import { useState } from "react";
-import bgImage from "../assets/ADMIN_BC.jpg";
+import bgImage from "../assets/Admin_BC.jpg";
 import { supabase } from "../lib/supabaseClient";
 
 type LoginForm = {
