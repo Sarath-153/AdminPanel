@@ -551,6 +551,7 @@ export default function NotesManager() {
   }, [selectedStandard]);
 
   useEffect(() => {
+<<<<<<< HEAD
     try {
       if (selectedSubjectId) {
         globalThis.localStorage?.setItem(
@@ -579,6 +580,10 @@ export default function NotesManager() {
       const nextSubjectId = visibleSubjects[0]?.id ?? "";
       setSelectedSubjectId(nextSubjectId);
       setSelectedChapterId("");
+=======
+    if (selectedChapterId !== "" && !visibleChapters.some((chapter) => chapter.id === selectedChapterId)) {
+      setSelectedChapterId(visibleChapters[0]?.id ?? "");
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
     }
   }, [chapters, isLoading, selectedSubjectId, visibleSubjects]);
 

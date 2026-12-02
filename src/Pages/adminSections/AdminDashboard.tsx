@@ -9,11 +9,19 @@ import AddQuiz from "../AddQuiz";
 import BugReportsView from "../BugReportsView";
 import CreateMeeting from "../CreateMeeting";
 import DiscussionPage from "../DiscussionPage";
+<<<<<<< HEAD
 import FeedbackPage from "../FeedbackPage";
 import PostUpdateAndNews from "../PostUpdateAndNews";
 import PostQuestionPaper from "../PostQuestionPaper";
 import ImportantQuestion from "../ImportantQuestion";
 
+=======
+import PostUpdateAndNews from "../PostUpdateAndNews";
+import PostQuestionPaper from "../PostQuestionPaper";
+import UserSection from "../UserSection";
+import RoleSection from "../RoleSection";
+import { supabase } from "../../lib/supabaseClient";
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
 
 type QuickAction = {
   id: string;
@@ -152,6 +160,36 @@ const userSectionItems: UserSectionItem[] = [
     icon: (
       <path
         d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+      />
+    ),
+  },
+  {
+    id: "role-section",
+    label: "Role section",
+    summary: "Manage and edit user admin/editor roles",
+    icon: (
+      <path
+        d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4Z"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+      />
+    ),
+  },
+  {
+    id: "discussion",
+    label: "Discussion",
+    summary: "Answer user question discussions",
+    icon: (
+      <path
+        d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v5A2.5 2.5 0 0 1 16.5 14H12l-4.5 4v-4A2.5 2.5 0 0 1 5 11.5v-5Zm4 2h6M9 11h4"
         fill="none"
         stroke="currentColor"
         strokeLinecap="round"
@@ -437,7 +475,11 @@ function DetailView({ action }: DetailViewProps) {
 }
 
 export default function AdminDashboard({ adminUser, onLogout }: AdminDashboardProps) {
+<<<<<<< HEAD
   const [selectedPage, setSelectedPage] = useState<string>("add-quiz");
+=======
+  const [selectedPage, setSelectedPage] = useState<string>("dashboard");
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
   const selectedQuickAction =
     quickActions.find((action) => action.id === selectedPage) ?? quickActions[0];
 
@@ -487,6 +529,50 @@ export default function AdminDashboard({ adminUser, onLogout }: AdminDashboardPr
                   </p>
                 </div>
                 <span className="text-sm font-medium text-slate-600">Online</span>
+<<<<<<< HEAD
+=======
+              </div>
+            </div>
+
+            <div className="mt-8">
+              <p className="text-sm font-semibold uppercase tracking-[0.28em] text-slate-400">
+                Main
+              </p>
+
+              <div className="mt-4 space-y-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPage("dashboard")}
+                  className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left transition ${
+                    selectedPage === "dashboard"
+                      ? "bg-[#1c67f6] text-white shadow-lg shadow-blue-500/20"
+                      : "hover:bg-slate-100"
+                  }`}
+                >
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-2xl ${
+                      selectedPage === "dashboard"
+                        ? "bg-white/15"
+                        : "bg-sky-50 text-[#1c67f6]"
+                    }`}
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-5 w-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                    >
+                      <path
+                        d="M5 12 12 5l7 7-7 7-7-7Z"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span className="text-xl font-semibold">Dashboard</span>
+                </button>
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
               </div>
             </div>
 
@@ -693,10 +779,21 @@ export default function AdminDashboard({ adminUser, onLogout }: AdminDashboardPr
         </aside>
 
         <main className="min-w-0 flex-1 lg:h-full lg:overflow-y-auto lg:pr-2">
+<<<<<<< HEAD
           {selectedPage === "discussion" ? (
             <DiscussionPage />
           ) : selectedPage === "feedback" ? (
             <FeedbackPage />
+=======
+          {selectedPage === "dashboard" ? (
+            <DashboardHome />
+          ) : selectedPage === "user-section" ? (
+            <UserSection />
+          ) : selectedPage === "role-section" ? (
+            <RoleSection />
+          ) : selectedPage === "discussion" ? (
+            <DiscussionPage />
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
           ) : selectedPage === "bug-reports" ? (
             <BugReportsView action={selectedQuickAction} />
           ) : selectedPage === "question-paper" ? (

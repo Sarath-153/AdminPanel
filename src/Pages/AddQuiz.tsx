@@ -797,7 +797,11 @@ export default function AddQuiz() {
       subjectName: quiz.subjectName,
       chapterName: quiz.chapterName,
       standard: quiz.standard,
+<<<<<<< HEAD
       mode: quiz.mode || "book-back",
+=======
+      mode: quiz.mode,
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
     });
     setEditingQuizId(quizId);
     setSelectedQuizId(null);
@@ -876,7 +880,11 @@ export default function AddQuiz() {
           option_b: questionDraft.options[1],
           option_c: questionDraft.options[2],
           option_d: questionDraft.options[3],
+<<<<<<< HEAD
           correct_option: correctChar,
+=======
+          correct_option: String.fromCharCode(65 + questionDraft.correctAnswerIndex),
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
         },
         {
           quiz_id: selectedQuiz.id,
@@ -911,10 +919,22 @@ export default function AddQuiz() {
 
       if (!updated) {
         console.error("Update question error:", updateError?.message);
+<<<<<<< HEAD
         alert("❌ Failed to update question.\n\nErrors:\n" + errors.join("\n"));
+=======
+        const { data: sampleData } = await supabase.from("quiz_questions").select("*").limit(1);
+        const columns = sampleData && sampleData.length > 0 ? Object.keys(sampleData[0]).join(", ") : "unknown";
+        alert("❌ Failed to update question.\n\nErrors:\n" + errors.join("\n") + "\n\nActual database columns in 'quiz_questions': " + columns);
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
         setLoading(false);
         return;
       }
+
+      // Sync mode to parent quiz in Supabase
+      await supabase
+        .from("quizzes")
+        .update({ mode: questionDraft.mode })
+        .eq("id", selectedQuiz.id);
 
       // Update local state
       setQuizBoxes((current) =>
@@ -949,7 +969,11 @@ export default function AddQuiz() {
           option_b: questionDraft.options[1],
           option_c: questionDraft.options[2],
           option_d: questionDraft.options[3],
+<<<<<<< HEAD
           correct_option: correctChar,
+=======
+          correct_option: String.fromCharCode(65 + questionDraft.correctAnswerIndex),
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
         },
         {
           quiz_id: selectedQuiz.id,
@@ -985,7 +1009,13 @@ export default function AddQuiz() {
 
       if (!data) {
         console.error("Insert question error:", insertError?.message);
+<<<<<<< HEAD
         alert("❌ Failed to save question.\n\nErrors:\n" + errors.join("\n"));
+=======
+        const { data: sampleData } = await supabase.from("quiz_questions").select("*").limit(1);
+        const columns = sampleData && sampleData.length > 0 ? Object.keys(sampleData[0]).join(", ") : "unknown";
+        alert("❌ Failed to save question.\n\nErrors:\n" + errors.join("\n") + "\n\nActual database columns in 'quiz_questions': " + columns);
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
         setLoading(false);
         return;
       }
@@ -996,6 +1026,10 @@ export default function AddQuiz() {
           .from("quizzes")
           .update({
             total_questions: selectedQuiz.questions.length + 1,
+<<<<<<< HEAD
+=======
+            mode: questionDraft.mode,
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
           })
           .eq("id", selectedQuiz.id);
       } catch (e) {
@@ -1039,7 +1073,11 @@ export default function AddQuiz() {
       questionTitle: question.questionTitle,
       options: [...question.options],
       correctAnswerIndex: question.correctAnswerIndex,
+<<<<<<< HEAD
       mode: question.mode || "book-back",
+=======
+      mode: question.mode,
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
     });
     setEditingQuestionId(questionId);
   };
@@ -1206,6 +1244,57 @@ export default function AddQuiz() {
           </div>
 
 
+
+          <div className="mt-6">
+            <span className="text-sm font-semibold text-slate-700">
+              Mode
+            </span>
+            <div className="mt-2 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() =>
+                  setQuestionDraft((current) => ({
+                    ...current,
+                    mode: "book-back",
+                  }))
+                }
+                className={`flex items-center gap-2 rounded-2xl border px-5 py-3 text-sm font-semibold transition ${
+                  questionDraft.mode === "book-back"
+                    ? "border-sky-500 bg-sky-500 text-white shadow-[0_4px_14px_rgba(14,165,233,0.3)]"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100"
+                }`}
+              >
+                <span
+                  className={`h-2.5 w-2.5 rounded-full ${
+                    questionDraft.mode === "book-back" ? "bg-white" : "bg-slate-400"
+                  }`}
+                />
+                Book Back
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setQuestionDraft((current) => ({
+                    ...current,
+                    mode: "internal",
+                  }))
+                }
+                className={`flex items-center gap-2 rounded-2xl border px-5 py-3 text-sm font-semibold transition ${
+                  questionDraft.mode === "internal"
+                    ? "border-sky-500 bg-sky-500 text-white shadow-[0_4px_14px_rgba(14,165,233,0.3)]"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100"
+                }`}
+              >
+                <span
+                  className={`h-2.5 w-2.5 rounded-full ${
+                    questionDraft.mode === "internal" ? "bg-white" : "bg-slate-400"
+                  }`}
+                />
+                Internal
+              </button>
+            </div>
+          </div>
 
           <div className="mt-6">
             <h4 className="text-lg font-semibold text-slate-900">

@@ -7,6 +7,7 @@ const supabaseKey = "sb_publishable_eBjv3oYZa4pftoPk91lkgg_RLCMQrx1"
 
 export const supabase = createClient(supabaseUrl, supabaseKey)
 
+<<<<<<< HEAD
 type SupabaseClientWithRestHeaders = Omit<typeof supabase, "rest"> & {
   rest?: {
     headers?: Record<string, string>
@@ -15,6 +16,10 @@ type SupabaseClientWithRestHeaders = Omit<typeof supabase, "rest"> & {
 
 export function setAdminHeaders(username: string, role: string) {
   const client = supabase as unknown as SupabaseClientWithRestHeaders;
+=======
+export function setAdminHeaders(username: string, role: string) {
+  const client = supabase as any;
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
   if (client.rest) {
     client.rest.headers = {
       ...client.rest.headers,
@@ -25,11 +30,19 @@ export function setAdminHeaders(username: string, role: string) {
 }
 
 export function clearAdminHeaders() {
+<<<<<<< HEAD
   const client = supabase as unknown as SupabaseClientWithRestHeaders;
+=======
+  const client = supabase as any;
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
   if (client.rest) {
     const headers = { ...client.rest.headers };
     delete headers['x-admin-username'];
     delete headers['x-admin-role'];
     client.rest.headers = headers;
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 24fbc2b36587f991bdb85a9e794df4569eb74386
